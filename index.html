@@ -471,7 +471,7 @@ function handleSignedOut() {
 
           const query = featureArray[i].createQuery();
           query.where = expression;
-          query.outFields = ["service_job_comment", "pole_id", "OBJECTID", "retain_replace"];
+          query.outFields = ["service_job_comment", "pole_id", "OBJECTID", "retain_replace", "LAT", "LONG"];
 
           const results = await featureArray[i].queryFeatures(query);
 
@@ -510,6 +510,7 @@ function handleSignedOut() {
                 document.getElementById("text-attachments").appendChild(imageElement);
               }));
             }
+            document.getElementById('text-attachments').innerHTML += "LAT: " + feature.attributes["LAT"] + "   " + "LONG: " + feature.attributes["LONG"];
             document.getElementById('text-attachments').innerHTML += "<hr class=horizontal-line>";
           };
         };
