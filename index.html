@@ -471,7 +471,7 @@ function handleSignedOut() {
 
           const query = featureArray[i].createQuery();
           query.where = expression;
-          query.outFields = ["service_job_comment", "pole_id", "OBJECTID"];
+          query.outFields = ["service_job_comment", "pole_id", "OBJECTID", "retain_replace"];
 
           const results = await featureArray[i].queryFeatures(query);
 
