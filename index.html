@@ -64,52 +64,69 @@
   </style>
 
   <script type="module">
-    // script to handle sign in and sign outs
-    const [Portal, OAuthInfo, identityManager] = await $arcgis.import([
-      "@arcgis/core/portal/Portal.js",
-      "@arcgis/core/identity/OAuthInfo.js",
-      "@arcgis/core/identity/IdentityManager.js",
-    ]);
 
-    const info = new OAuthInfo({
-      appId: "wgvwotPnTA2Wfz69",
-      popup: true,
-    });
-    identityManager.registerOAuthInfos([info]);
+// Import ArcGIS authentication modules
+const [Portal, OAuthInfo, identityManager] = await $arcgis.import([
+    "@arcgis/core/portal/Portal.js",
+    "@arcgis/core/identity/OAuthInfo.js",
+    "@arcgis/core/identity/IdentityManager.js",
+]);
 
-    identityManager
-      .checkSignInStatus(info.portalUrl + "/sharing")
-      .then(() => {
+// Configure OAuth
+const info = new OAuthInfo({
+    appId: "wgvwotPnTA2Wfz69",
+    popup: true,
+});
+
+identityManager.registerOAuthInfos([info]);
+
+// Automatically authenticate
+async function authenticate() {
+    try {
+        // Check for an existing credential
+        await identityManager.checkSignInStatus(
+            info.portalUrl + "/sharing"
+        );
+
         handleSignedIn();
-      })
 
-      .catch(() => {
-        handleSignedOut();
-      });
+    } catch (error) {
+        try {
+            // No existing credential: initiate OAuth
+            await identityManager.getCredential(
+                info.portalUrl + "/sharing"
+            );
 
-    document.getElementById("sign-in").addEventListener("click", function () {
-      identityManager.getCredential(info.portalUrl + "/sharing");
-    });
+            handleSignedIn();
 
-    document.getElementById("sign-out").addEventListener("click", function () {
-      identityManager.destroyCredentials();
-      window.location.reload();
-    });
-
-    function handleSignedIn() {
-
-      const portal = new Portal();
-      portal.load().then(() => {
-        // removed json
-      });
-
+        } catch (authError) {
+            console.error("Authentication failed:", authError);
+            handleSignedOut();
+        }
     }
+}
 
-    function handleSignedOut() {
-      document.getElementById("results").innerText = "Signed Out";
-    }
+// Run automatically when the page loads
+authenticate();
 
-  </script>
+function handleSignedIn() {
+    const portal = new Portal();
+
+    portal.load().then(() => {
+
+        // KEEP YOUR EXISTING CODE HERE
+        // Everything currently inside your portal.load()
+        // goes here unchanged.
+
+    });
+}
+
+function handleSignedOut() {
+    document.getElementById("results").innerText =
+        "Authentication failed";
+}
+
+</script>
 
 </head>
 <body>
