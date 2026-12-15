@@ -493,6 +493,7 @@ function handleSignedOut() {
           for (const feature of results.features) {
             const objectId = feature.attributes['OBJECTID'];
             document.getElementById('text-attachments').innerHTML += "<br /><strong>Pole ID: " + feature.attributes["pole_id"] + "</strong><br />";
+            document.getElementById('text-attachments').innerHTML += "<br><strong>Retain/Retire: " + feature.attributes["retain_replace"] + "</strong><br />";
             document.getElementById('text-attachments').innerHTML += "<pre>" + feature.attributes["service_job_comment"] + "</pre><br />";
             const attachments = attachmentsByObjectId[objectId];
             if (attachments !== undefined) {
