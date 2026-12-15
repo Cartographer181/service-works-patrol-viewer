@@ -510,7 +510,7 @@ function handleSignedOut() {
                 document.getElementById("text-attachments").appendChild(imageElement);
               }));
             }
-            document.getElementById('text-attachments').innerHTML += "<br /><strong>LAT: </strong>" + feature.geometry.y + "<br />" + "<strong>LONG: </strong>" + feature.geometry.x;
+            document.getElementById('text-attachments').innerHTML += "<br /><strong>LAT: </strong>" + feature.geometry.latitude + "<br />" + "<strong>LONG: </strong>" + feature.geometry.longitude;
             document.getElementById('text-attachments').innerHTML += "<hr class=horizontal-line>";
           };
         };
