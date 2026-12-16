@@ -126,23 +126,7 @@ function handleSignedOut() {
 
     <arcgis-map id="web-map" basemap="satellite" center="-7.8, 53.3" zoom="7">
 
-      <calcite-combobox id="sqlSelect" slot="top-left" placeholder="Choose a Job Title to Filter Features...">
-        <calcite-combobox-item value="job_title = 'Bandon Services (2026) - OSS Developments'" heading="Bandon Services (2026) - OSS Developments"></calcite-combobox-item>
-        <calcite-combobox-item value="job_title = 'Bandon Services (2026) - Helena Collins'" heading="Bandon Services (2026) - Helena Collins"></calcite-combobox-item>
-        <calcite-combobox-item value="job_title = 'Dunmanway Services (2026) Treasa Crowley'" heading="Dunmanway Services (2026) Treasa Crowley"></calcite-combobox-item>
-        <calcite-combobox-item value="job_title = 'Dunmanway Services (2026) Conor Harrington'" heading="Dunmanway Services (2026) Conor Harrington"></calcite-combobox-item>
-        <calcite-combobox-item value="job_title = 'Dunmanway Services (2026) NICHOLE TUGWELL'" heading="Dunmanway Services (2026) NICHOLE TUGWELL"></calcite-combobox-item>
-        <calcite-combobox-item value="job_title = 'Bandon Services (2026) - Janette Brohan'" heading="Bandon Services (2026) - Janette Brohan"></calcite-combobox-item>
-        <calcite-combobox-item value="job_title = 'Bandon Services (2026) - Aileen Cox'" heading="Bandon Services (2026) - Aileen Cox"></calcite-combobox-item>
-        <calcite-combobox-item value="job_title = 'Bandon Services (2026) - Mai Fitz'" heading="Bandon Services (2026) - Mai Fitz"></calcite-combobox-item>
-        <calcite-combobox-item value="job_title = 'Bandon Services (2026) - Damien Mc Carthy'" heading="Bandon Services (2026) - Damien Mc Carthy"></calcite-combobox-item>
-        <calcite-combobox-item value="job_title = 'Bandon Services (2026) - Clyde Buttimer'" heading="Bandon Services (2026) - Clyde Buttimer"></calcite-combobox-item>
-        <calcite-combobox-item value="job_title = 'Dunmanway Services (2026) - Cathy Ward'" heading="Dunmanway Services (2026) - Cathy Ward"></calcite-combobox-item>
-        <calcite-combobox-item value="job_title = 'Dunmanway Services (2026) - Leanne o Donovan'" heading="Dunmanway Services (2026) - Leanne o Donovan"></calcite-combobox-item>
-        <calcite-combobox-item value="job_title = 'Bandon Services (2026) - Sophie Boyd'" heading="Bandon Services (2026) - Sophie Boyd"></calcite-combobox-item>
-        <calcite-combobox-item value="job_title = 'Bandon Services (2026) - Marian Mc Carthy'" heading="Bandon Services (2026) - Marian Mc Carthy"></calcite-combobox-item>
-        <calcite-combobox-item value="job_title = 'Dunmanway Services (2027) Mark Jennings'" heading="Dunmanway Services (2027) Mark Jennings"></calcite-combobox-item>
-      </calcite-combobox>
+      <calcite-combobox id="sqlSelect" slot="top-left" placeholder="Choose a Job Title to Filter Features..." selection-mode="single"></calcite-combobox>
 
     </arcgis-map>
 
@@ -439,6 +423,39 @@ function handleSignedOut() {
       viewElement.map.add(featureArray[i]);
     };
 
+    async function populateCombobox() {
+    
+        await newLV.load();
+    
+        const combobox = document.getElementById("sqlSelect");
+    
+        const field = newLV.fields.find(f => f.name === "job_title");
+    
+        const domain = field?.domain;
+    
+        if (!domain || domain.type !== "coded-value") {
+            console.error("No coded value domain found for job_title");
+            return;
+        }
+    
+        combobox.replaceChildren();
+    
+        domain.codedValues.forEach(({ code, name }) => {
+    
+            const item = document.createElement("calcite-combobox-item");
+    
+            item.value = `job_title = '${String(code).replace(/'/g, "''")}'`;
+    
+            item.heading = name;
+    
+            combobox.appendChild(item);
+    
+        });
+    
+    }
+    
+    populateCombobox();
+
     const selectFilter = document.querySelector("#sqlSelect");
     selectFilter.addEventListener("calciteComboboxChange", (event) => {
       document.getElementById("sqlSelect").inert = true;
@@ -495,7 +512,7 @@ function handleSignedOut() {
             document.getElementById('text-attachments').innerHTML += "<br /><strong>Pole ID: " + feature.attributes["pole_id"] + "</strong><br />";
             document.getElementById('text-attachments').innerHTML += "<strong>" + feature.attributes["retain_replace"] + " Pole</strong><br />";
             if (feature.attributes["service_job_comment"] === null) {
-              document.getElementById('text-attachments').innerHTML += "No comments left by patroller<br />";
+              document.getElementById('text-attachments').innerHTML += "<br />No comments left by patroller<br />";
             } else {
               document.getElementById('text-attachments').innerHTML += "<pre>" + feature.attributes["service_job_comment"] + "</pre><br />";
             };
