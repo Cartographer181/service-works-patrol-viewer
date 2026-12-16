@@ -495,7 +495,7 @@ function handleSignedOut() {
             document.getElementById('text-attachments').innerHTML += "<br /><strong>Pole ID: " + feature.attributes["pole_id"] + "</strong><br />";
             document.getElementById('text-attachments').innerHTML += "<strong>" + feature.attributes["retain_replace"] + " Pole</strong><br />";
             if (feature.attributes["service_job_comment"] === null) {
-              document.getElementById('text-attachments').innerHTML += "No comments left by patroller" + "<br />";
+              document.getElementById('text-attachments').innerHTML += "No comments left by patroller<br />";
             } else {
               document.getElementById('text-attachments').innerHTML += "<pre>" + feature.attributes["service_job_comment"] + "</pre><br />";
             };
