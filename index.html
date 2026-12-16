@@ -36,10 +36,6 @@
       background-color: #7f7f7f;
     }
 
-    .greyed-sqlSelect {
-      --calcite-combobox-background-color: #f7f7f7;
-    }
-
     #web-map {
       height: 833px;
       grid-column-start: 1;
@@ -462,7 +458,7 @@ function handleSignedOut() {
 
     const selectFilter = document.querySelector("#sqlSelect");
     selectFilter.addEventListener("calciteComboboxChange", (event) => {
-      document.getElementById("sqlSelect").style.setProperty("--calcite-combobox-input-background-color","red");
+      document.getElementById("sqlSelect").style.setProperty("--calcite-combobox-input-background-color","#f7f7f7");
       document.getElementById("sqlSelect").inert = true;
       document.getElementById("sqlSelect").open = false;
 
@@ -544,6 +540,7 @@ function handleSignedOut() {
 
       } else {
         document.getElementById('text-attachments').innerHTML = "<h3>Filter the Map by Job Title to view Patroller Comments</h3>";
+        document.getElementById("sqlSelect").style.removeProperty("--calcite-combobox-input-background-color");
         document.getElementById("sqlSelect").inert = false;
         for (var i = 0; i < featureArray.length; i++) {
           featureArray[i].definitionExpression = "job_title IS NOT NULL";
