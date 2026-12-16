@@ -462,7 +462,7 @@ function handleSignedOut() {
 
     const selectFilter = document.querySelector("#sqlSelect");
     selectFilter.addEventListener("calciteComboboxChange", (event) => {
-      document.getElementById("sqlSelect").classList.add("greyed-sqlSelect");
+      document.getElementById("sqlSelect").style.setProperty("--calcite-combobox-input-background-color","red");
       document.getElementById("sqlSelect").inert = true;
       document.getElementById("sqlSelect").open = false;
 
