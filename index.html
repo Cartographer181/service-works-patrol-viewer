@@ -254,6 +254,16 @@ function handleSignedOut() {
     const viewElement = document.querySelector("arcgis-map");
     await viewElement.viewOnReady();
 
+    const mediaQuery = window.matchMedia("(max-width: 1549px)");
+
+    function updateZoom(event) {
+      viewElement.zoom = event.matches ? 6 : 8;
+    }
+
+    updateZoom(mediaQuery);
+
+    mediaQuery.addEventListener("change",updateZoom);
+
     // initialise feature layer and add to map element set up above
     const [FeatureLayer, esriRequest] = await $arcgis.import(["@arcgis/core/layers/FeatureLayer.js", "@arcgis/core/request.js"]);
 
