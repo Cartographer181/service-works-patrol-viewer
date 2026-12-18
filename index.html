@@ -42,11 +42,6 @@
         height: 813px;
         grid-column-start: 1;
         --arcgis-view-color-focus: transparent;
-        --arcgis-layout-overlay-space-left: 10px;
-        --arcgis-layout-overlay-space-right: 10px;
-        --arcgis-layout-overlay-space-top: 10px;
-        --arcgis-layout-overlay-space-bottom: 10px;
-        border-radius: 15px;
       }
   
       #text-attachments {
@@ -199,12 +194,16 @@ function handleSignedOut() {
 
   <div id="map-text-container" class="container">
 
-    <arcgis-map id="web-map" basemap="satellite" center="-7.8, 53.3" zoom="7">
+    <div id="map-container">
 
-      <calcite-combobox id="sqlSelect" slot="top-left" placeholder="Choose a Job Title to Filter Features..." selection-mode="single" selection-display="single"></calcite-combobox>
+      <arcgis-map id="web-map" basemap="satellite" center="-7.8, 53.3" zoom="7">
+  
+        <calcite-combobox id="sqlSelect" slot="top-left" placeholder="Choose a Job Title to Filter Features..." selection-mode="single" selection-display="single"></calcite-combobox>
+  
+      </arcgis-map>
 
-    </arcgis-map>
-
+    </div>
+  
     <div id="text-attachments">
       <h3>Filter the Map by Job Title to view Patroller Comments</h3>
     </div>
