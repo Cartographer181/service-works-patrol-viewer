@@ -254,14 +254,14 @@ function handleSignedOut() {
     const viewElement = document.querySelector("arcgis-map");
     await viewElement.viewOnReady();
 
+    // update zoom level depending on screen size once map has loaded
     const mediaQuery = window.matchMedia("(max-width: 1549px)");
 
     function updateZoom(event) {
-      viewElement.zoom = event.matches ? 6 : 8;
+      viewElement.zoom = event.matches ? 7 : 8;
     }
 
     updateZoom(mediaQuery);
-
     mediaQuery.addEventListener("change",updateZoom);
 
     // initialise feature layer and add to map element set up above
